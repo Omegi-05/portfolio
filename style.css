@@ -32,7 +32,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--creme);
+  background: var(--creme) ;
   z-index: 100;
   transition: opacity 0.6s ease;
 }
@@ -180,67 +180,4 @@ body {
   .nav-links {
     gap: 16px;
   }
-}
-
-/*Dossier de cartes */
-#dossier {
-  position: relative;
-  width: 290px;
-  height: 220px;
-  margin: 300px auto 0;
-}
-
-.card {
-  position: absolute;
-  width: 200px;
-  height: 130px;
-  border-radius: 14px;
-  display: flex;
-  align-items: flex-start;
-  padding: 12px 16px;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.15s ease;
-  cursor:
-    url("public/curspen.svg") 24 24,
-    auto;
-}
-
-.card:nth-child(4) {
-  /*Contact*/
-  left: 66px;
-  top: 0;
-  z-index: 1;
-  filter: blur(0.8px);
-  opacity: 0.8;
-}
-.card:nth-child(3) {
-  /*Arts*/
-  left: 44px;
-  top: 19px;
-  z-index: 2;
-  filter: blur(0.8px);
-  opacity: 0.8;
-}
-.card:nth-child(2) {
-  /*Projet*/
-  left: 22px;
-  top: 38px;
-  z-index: 3;
-  filter: blur(0.8px);
-  opacity: 0.8;
-}
-.card:nth-child(1) {
-  /*About*/
-  left: 0;
-  top: 57px;
-  z-index: 4;
-  filter: blur(0.8px);
-  opacity: 0.8;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  filter: none;
 }
