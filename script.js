@@ -16,7 +16,7 @@ scene.background = envMap;
 
 // LA CAMERA //
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 5000);
-camera.position.set(450, 300, 150);
+camera.position.set(150, 200, -210);
 
 // LE RENDERER //
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -62,35 +62,41 @@ function prepare(model) {
 
 // MON CARTON !!! //
 try {
-  const carton = prepare((await gltfLoader.loadAsync("public/carton.glb")).scene);
+  const carton = prepare((await gltfLoader.loadAsync("public/grass.glb")).scene);
   scene.add(carton);
-  console.log("✅ carton.glb");
+  console.log("✅ grass.glb");
 } catch (e) {
-  console.error("❌ ou est mon carton.glb", e);
+  console.error("❌ ou est mon grass.glb", e);
 }
-
 // MES MODELES AVEC HOVER //
-// lift  = soulèvement en hover // 
-// scale = la taille au survol // 
+// lift  = soulèvement en hover //
+// scale = la taille au survol //
+// sound = mp3  //
 const items = [];
 
 const config = [
-  { url: "public/about.glb",   lift: 0.2, scale: 1.15 },
-  { url: "public/work.glb",    lift: 0.4, scale: 1.2  },
-  { url: "public/art.glb",     lift: 0.6, scale: 1.25 },
-  { url: "public/contact.glb", lift: 0.9, scale: 1.3  },
+  { url: "public/about.glb",   lift: 0.4, scale: 1.15, sound: "public/hover1.mp3", href: "about.html"   },
+  { url: "public/work.glb",    lift: 0.8, scale: 1.2,  sound: "public/hover2.mp3", href: "projets.html" },
+  { url: "public/art.glb",     lift: 1.2, scale: 1.25, sound: "public/hover3.mp3", href: "arts.html"    },
+  { url: "public/contact.glb", lift: 1.6, scale: 1.3,  sound: "public/hover4.mp3", href: "contact.html" },
 ];
 
 await Promise.all(
-  config.map(async ({ url, lift, scale }) => {
+  config.map(async ({ url, lift, scale, sound, href }) => {
     try {
       const model = prepare((await gltfLoader.loadAsync(url)).scene);
       scene.add(model);
 
       const height = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).y;
 
+      const audio = new Audio(sound);
+      audio.preload = "auto";
+      audio.volume = 0.5; // 0 à 1
+
       items.push({
         model,
+        audio,
+        href,
         baseY: model.position.y,
         hoverY: model.position.y + height * lift,
         baseScale: model.scale.x,
@@ -108,10 +114,12 @@ await Promise.all(
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2(-10, -10);
 
-window.addEventListener("pointermove", (e) => {
+function updateMouse(e) {
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-});
+}
+
+window.addEventListener("pointermove", updateMouse);
 
 function findItem(object) {
   while (object) {
@@ -122,15 +130,48 @@ function findItem(object) {
   return null;
 }
 
+function getHovered() {
+  raycaster.setFromCamera(mouse, camera);
+  const hits = raycaster.intersectObjects(items.map((i) => i.model), true);
+  return hits.length ? findItem(hits[0].object) : null;
+}
+
+// SON AU SURVOL //
+function playSound(item) {
+  item.audio.currentTime = 0;
+  item.audio.play().catch(() => {}); 
+}
+
+// CLIC = PAGE //
+let downX = 0;
+let downY = 0;
+
+window.addEventListener("pointerdown", (e) => {
+  updateMouse(e);
+  downX = e.clientX;
+  downY = e.clientY;
+});
+
+window.addEventListener("click", (e) => {
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return;
+
+  const item = getHovered();
+  if (item) window.location.href = item.href;
+});
+
 // ANIMATION  //
-const SPEED = 0.1; 
+const SPEED = 0.1;
+let currentHover = null;
 
 function animate() {
   requestAnimationFrame(animate);
 
-  raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(items.map((i) => i.model), true);
-  const hoveredItem = hits.length ? findItem(hits[0].object) : null;
+  const hoveredItem = getHovered();
+
+  if (hoveredItem !== currentHover) {
+    currentHover = hoveredItem;
+    if (hoveredItem) playSound(hoveredItem);
+  }
 
   document.body.style.cursor = hoveredItem ? "pointer" : "default";
   controls.autoRotate = !hoveredItem; // ici c la scène qui arrête de tourner pendant le hover !! //
