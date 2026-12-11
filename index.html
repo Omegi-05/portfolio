@@ -5,26 +5,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
     <link rel="icon" type="image/png" href="./public/favicon.png" />
-  </head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-
-      <header>
-    <nav class="nav">
-      <a href="index.html" class="nav-logo">OMΞGI</a>
-      <div class="nav-links">
-        <a href="about.html">about</a>
-        <a href="projets.html">works</a>
-        <a href="arts.html">arts</a>
-        <a href="contact.html">contact</a>
-      </div>
-    </nav>
-  </header>
-
-
-  <body>
-
+    <!-- importmap : doit rester AVANT les scripts type="module" -->
     <script type="importmap">
       {
         "imports": {
@@ -33,96 +21,289 @@
         }
       }
     </script>
+   <!-- mon THREE.JS  -->
+    <script type="module" src="script.js"></script>   
+    <!-- mon CSS  -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="loading">
+    <!-- NAVBAR : chaque lien scrolle vers la section (#id) -->
+    <header>
+      <nav class="nav">
+        <a href="#home" class="nav-logo">OMΞGI</a>
+        <div class="nav-links">
+          <a href="#about" data-link="about">about</a>
+          <a href="#projets" data-link="projets">projets</a>
+          <a href="#arts" data-link="arts">arts</a>
+          <a href="#contact" data-link="contact">contact</a>
+        </div>
+      </nav>
+    </header>
 
     <!-- LOADER -->
     <div id="loader">
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       <div class="glitch-wrap" id="glitchWrap">
         <div class="glitch-text" id="glitchText">XXXXXXXXX</div>
         <div class="click-hint" id="clickHint">✧ Welcome ✦</div>
       </div>
     </div>
 
-    <!-- mon THREE.JS  -->
-    <script type="module" src="script.js"></script>
+    <!-- ============ HOME (le canvas three.js est injecté ici) ============ -->
+    <div id="home"></div>
 
-    <!-- LOADER !!!!!! -->
+    <!-- ============ ABOUT ============ -->
+    <div id="about">
+      <section id="propos">
+        <div class="about-me">
+          <h3 class="hello">Hello !</h3>
+          <p class="blabla1">
+            My name is Lola, I have 20 years old and student <br />
+            at GOBELINS Paris in DNMADE.
+          </p>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="wrapper">
+          <div class="flair flair--1"></div>
+          <div class="flair flair--2"></div>
+          <div class="flair flair--3"></div>
+          <div class="flair flair--4"></div>
+          <div class="flair flair--5"></div>
+          <div class="flair flair--6"></div>
+          <div class="flair flair--7"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJETS  -->
+    <div id="projets">
+      <h2>Projets</h2>
+      <p>Bientôt…</p>
+    </div>
+
+    <!--  ARTS  -->
+    <div id="arts">
+      <div class="transport-container">
+        <div class="tgv"></div>
+        <div class="tram"></div>
+      </div>
+
+      <div class="canicooking">
+        <img class="corde" src="public/arts/corde.png" alt="" />
+        <div class="group">
+          <div class="sixseven"><img class="Image" src="public/arts/dessin1.png" alt="Dessin 1" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin2.png" alt="Dessin 2" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin3.png" alt="Dessin 3" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin4.png" alt="Dessin 4" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin5.png" alt="Dessin 5" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin6.png" alt="Dessin 6" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin7.png" alt="Dessin 7" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin8.png" alt="Dessin 8" /></div>
+          <div class="sixseven"><img class="Image" src="public/arts/dessin9.png" alt="Dessin 9" /></div>
+        </div>
+      </div>
+
+      <section id="post">
+        <div class="grid-container">
+          <div class="parent">
+            <div class="portfolio-item div1"><img class="portfolio-image" src="public/arts/anguille.jpeg" alt="Anguille" /></div>
+            <div class="portfolio-item div2"><img class="portfolio-image" src="public/arts/koi.jpeg" alt="Koi" /></div>
+            <div class="portfolio-item div3"><img class="portfolio-image" src="public/arts/platypus.jpeg" alt="Platypus" /></div>
+            <div class="portfolio-item div4"><img class="portfolio-image" src="public/arts/catfish.jpeg" alt="Catfish" /></div>
+            <div class="portfolio-item div5"><img class="portfolio-image" src="public/arts/saumon.jpeg" alt="Saumon" /></div>
+            <div class="div6"></div>
+            <div class="div7"></div>
+            <div class="div8"></div>
+            <div class="div9"></div>
+            <div class="div10"></div>
+            <div class="div11"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <div id="contact">
+      <main>
+        <section class="cv-section" id="cv">
+          <div class="card" tabindex="0" role="button" aria-label="Retourner la carte"
+               onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <!-- RECTO -->
+              <div class="card-front">
+                <div class="left">
+                  <img class="pdp" src="./public/pdp.jpg" alt="Photo de profil" />
+                  <a class="cv-btn" href="./public/cv.pdf" download onclick="event.stopPropagation()">
+                    <img src="./public/bouton-cv.png" alt="Télécharger mon CV" />
+                  </a>
+                </div>
+                <div class="right">
+                  <h1>Salutation ! ;)</h1>
+                  <p class="info">Tel : 07 62 67 41 18</p>
+                  <a class="info" href="https://www.linkedin.com/in/lola-0thon/" target="_blank" rel="noopener">LinkdIn : Lola Othon</a>
+                  <a class="info" href="https://www.instagram.com/0megy_/" target="_blank" rel="noopener">Insta : O M Ξ G A R T S</a>
+                  <div class="skills">
+                    <div class="chip">Html</div>
+                    <div class="chip">CSS</div>
+                    <div class="chip">JS</div>
+                    <div class="slash"></div>
+                    <div class="chip">Ps<br />Ai</div>
+                    <div class="chip">Pr<br />Ae</div>
+                    <div class="chip wide">Proc<br />reat<br />e</div>
+                  </div>
+                </div>
+              </div>
+              <!-- VERSO -->
+              <div class="card-back">
+                <img class="singe" src="./public/arts/singe.png" alt="Verso de la carte" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- GSAP (photos draggables de about) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+
+    <!-- =========================================================
+         NAV : lien actif selon la section visible à l'écran
+    ========================================================= -->
     <script>
-      const finalText = "PORTFOLIO";
-      const chars = "012345678ABCDEFGHIJKLMNOPQRSTUVWXYZ9@#$%&*";
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((a) =>
+              a.classList.toggle("current", a.dataset.link === entry.target.id)
+            );
+          });
+        },
+        { threshold: 0.5 }
+      );
+      ["about", "projets", "arts", "contact"].forEach((id) =>
+        sectionObserver.observe(document.getElementById(id))
+      );
+      // en haut de page (home) aucun lien n'est actif
+      new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) navLinks.forEach((a) => a.classList.remove("current"));
+        },
+        { threshold: 0.6 }
+      ).observe(document.getElementById("home"));
+    </script>
 
-      const progressFill = document.getElementById("progressFill");
-      const glitchText = document.getElementById("glitchText");
-      const clickHint = document.getElementById("clickHint");
-      const loader = document.getElementById("loader");
-      const mainContent = document.getElementById("mainContent"); // n'existe pas, null //
+    <!-- =========================================================
+         ABOUT : photos draggables (GSAP)
+    ========================================================= -->
+    <script>
+      gsap.registerPlugin(Draggable, InertiaPlugin);
 
-      let iteration = 0;
-      let intervalId;
-      let animDone = false;
-      let progress = 0;
+      const wrapper = document.querySelector("#about .wrapper");
+      const flairs = gsap.utils.toArray("#about .flair");
 
-      const barInterval = setInterval(() => {
-        progress += 10;
-        progressFill.style.width = progress + "%";
+      const bounce = 0.8;
+      const friction = 0.99;
 
-        if (progress >= 100) {
-          clearInterval(barInterval);
-          setTimeout(startGlitch, 200);
-        }
-      }, 100);
+      const items = flairs.map((el) => {
+        const item = { el, vx: 0, vy: 0, isDragging: false };
 
-      function getRandomChar() {
-        return chars[Math.floor(Math.random() * chars.length)];
-      }
+        InertiaPlugin.track(el, "x,y");
 
-      function startGlitch() {
-        iteration = 0;
-        animDone = false;
-        glitchText.classList.remove("complete");
-        clickHint.classList.remove("show");
+        item.draggable = Draggable.create(el, {
+          bounds: wrapper,
+          inertia: false,
+          onPress() { item.isDragging = true; item.vx = item.vy = 0; },
+          onRelease() { item.isDragging = false; },
+          onDragEnd() {
+            item.isDragging = false;
+            item.vx = InertiaPlugin.getVelocity(el, "x");
+            item.vy = InertiaPlugin.getVelocity(el, "y");
+          },
+        })[0];
 
-        clearInterval(intervalId);
-
-        intervalId = setInterval(() => {
-          let current = "";
-
-          for (let i = 0; i < finalText.length; i++) {
-            current += i < iteration ? finalText[i] : getRandomChar();
-          }
-
-          glitchText.textContent = current;
-
-          if (iteration >= finalText.length) {
-            clearInterval(intervalId);
-            glitchText.textContent = finalText;
-            glitchText.classList.add("complete");
-            animDone = true;
-
-            setTimeout(() => clickHint.classList.add("show"), 600);
-          }
-
-          iteration += 1 / 3;
-        }, 50);
-      }
-
-      document.getElementById("glitchWrap").addEventListener("click", () => {
-        if (!animDone) return;
-
-        loader.classList.add("fade-out");
-
-        setTimeout(() => {
-          loader.style.display = "none";
-          mainContent?.classList.add("visible"); 
-        }, 600);
+        return item;
       });
 
-      glitchText.addEventListener("click", (e) => {
-        if (!glitchText.classList.contains("complete")) return;
-        e.stopPropagation();
-        startGlitch();
+      // aléatoire //
+      function scatter() {
+        const W = wrapper.clientWidth;
+        const H = wrapper.clientHeight;
+        if (!W || !H) return;
+        const n = items.length;
+
+        const cols = Math.ceil(Math.sqrt(n * (W / H)));
+        const rows = Math.ceil(n / cols);
+        const cellW = W / cols;
+        const cellH = H / rows;
+
+        const cells = gsap.utils.shuffle(Array.from({ length: cols * rows }, (_, i) => i));
+
+        items.forEach((item, i) => {
+          const { el } = item;
+          const col = cells[i] % cols;
+          const row = Math.floor(cells[i] / cols);
+
+          const minX = col * cellW;
+          const minY = row * cellH;
+          const maxX = Math.max(minX, minX + cellW - el.offsetWidth);
+          const maxY = Math.max(minY, minY + cellH - el.offsetHeight);
+
+          gsap.set(el, {
+            x: gsap.utils.clamp(0, W - el.offsetWidth, gsap.utils.random(minX, maxX)),
+            y: gsap.utils.clamp(0, H - el.offsetHeight, gsap.utils.random(minY, maxY)),
+          });
+
+          item.vx = item.vy = 0;
+          item.draggable.applyBounds(wrapper);
+          item.draggable.update();
+        });
+      }
+
+      // rebonds.. //
+      gsap.ticker.add((time, deltaTime) => {
+        const dt = deltaTime / 1000;
+        const W = wrapper.clientWidth;
+        const H = wrapper.clientHeight;
+
+        items.forEach((item) => {
+          const { el } = item;
+
+          if (item.isDragging) return;
+          if (Math.abs(item.vx) < 1 && Math.abs(item.vy) < 1) return;
+
+          let x = gsap.getProperty(el, "x") + item.vx * dt;
+          let y = gsap.getProperty(el, "y") + item.vy * dt;
+
+          const maxX = W - el.offsetWidth;
+          const maxY = H - el.offsetHeight;
+
+          if (x <= 0) { x = 0; item.vx = Math.abs(item.vx) * bounce; }
+          else if (x >= maxX) { x = maxX; item.vx = -Math.abs(item.vx) * bounce; }
+
+          if (y <= 0) { y = 0; item.vy = Math.abs(item.vy) * bounce; }
+          else if (y >= maxY) { y = maxY; item.vy = -Math.abs(item.vy) * bounce; }
+
+          item.vx *= friction;
+          item.vy *= friction;
+
+          gsap.set(el, { x, y });
+          item.draggable.update();
+        });
+      });
+
+      window.addEventListener("load", scatter);
+
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(scatter, 150);
       });
     </script>
 
