@@ -28,7 +28,7 @@
   </head>
 
   <body class="loading">
-    <!-- NAVBAR : chaque lien scrolle vers la section (#id) -->
+    <!-- NAVBAR  -->
     <header>
       <nav class="nav">
         <a href="#home" class="nav-logo">OMΞGI</a>
@@ -50,10 +50,10 @@
       </div>
     </div>
 
-    <!-- ============ HOME (le canvas three.js est injecté ici) ============ -->
+    <!-- HOME -->
     <div id="home"></div>
 
-    <!-- ============ ABOUT ============ -->
+    <!-- ABOUT-->
     <div id="about">
       <section id="propos">
         <div class="about-me">
@@ -125,7 +125,7 @@
       </section>
     </div>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- CONTACT-->
     <div id="contact">
       <main>
         <section class="cv-section" id="cv">
@@ -166,14 +166,12 @@
       </main>
     </div>
 
-    <!-- GSAP (photos draggables de about) -->
+    <!-- GSAP  -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
 
-    <!-- =========================================================
-         NAV : lien actif selon la section visible à l'écran
-    ========================================================= -->
+    <!-- NAV -->
     <script>
       const navLinks = document.querySelectorAll(".nav-links a");
       const sectionObserver = new IntersectionObserver(
@@ -190,7 +188,7 @@
       ["about", "projets", "arts", "contact"].forEach((id) =>
         sectionObserver.observe(document.getElementById(id))
       );
-      // en haut de page (home) aucun lien n'est actif
+    
       new IntersectionObserver(
         ([e]) => {
           if (e.isIntersecting) navLinks.forEach((a) => a.classList.remove("current"));
@@ -199,9 +197,7 @@
       ).observe(document.getElementById("home"));
     </script>
 
-    <!-- =========================================================
-         ABOUT : photos draggables (GSAP)
-    ========================================================= -->
+    <!--ABOUT -->
     <script>
       gsap.registerPlugin(Draggable, InertiaPlugin);
 
